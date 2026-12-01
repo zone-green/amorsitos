@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070914">
+<title>Erick & Yali Gaming</title>
+<style>
+:root{--bg:#070914;--panel:#101629;--cyan:#42e8ff;--violet:#9b70ff;--text:#f3f6ff;--muted:#9aa8c7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 10%,#18234a 0,transparent 35%),radial-gradient(ellipse at 85% 30%,#25134b 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#8deaff8a 1px,transparent 1px);background-size:58px 58px;opacity:.22;animation:stars 28s linear infinite}
+@keyframes stars{to{background-position:200px 300px}}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:15px clamp(16px,4vw,52px);background:#080b18d9;backdrop-filter:blur(16px);border-bottom:1px solid #42e8ff30}
+.brand{font-weight:900;letter-spacing:2px;font-size:clamp(16px,2.5vw,23px)}.brand span{color:var(--cyan);text-shadow:0 0 16px #42e8ff88}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.navbtn{border:1px solid #42e8ff55;background:#111b30;color:white;border-radius:12px;padding:10px 15px;font-weight:750;cursor:pointer;transition:.2s}button:hover,.navbtn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 0 20px #42e8ff33}button.primary{background:linear-gradient(100deg,#087d9c,#6742c5);border:0}
+main{width:min(1180px,94%);margin:36px auto 70px}.hero{text-align:center;padding:30px 12px 36px}.eyebrow{color:var(--cyan);letter-spacing:5px;font-size:12px;font-weight:900}.hero h1{font-size:clamp(30px,6vw,64px);line-height:1.02;margin:14px auto;text-shadow:0 0 28px #8e73ff55}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:650px;margin:0 auto 22px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}.gamecard{position:relative;overflow:hidden;min-height:190px;text-align:left;padding:23px;border:1px solid #6376b544;border-radius:20px;background:linear-gradient(145deg,#151f38ee,#0c1020f2);cursor:pointer}.gamecard:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-35px;top:-35px;background:#42e8ff16;filter:blur(4px)}.gameicon{font-size:42px}.gamecard h3{font-size:21px;margin:14px 0 6px}.gamecard p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}.tag{display:inline-block;margin-top:15px;color:var(--cyan);font-size:11px;letter-spacing:1px;font-weight:900}
+.panel{display:none;background:#0d1426eF;border:1px solid #6078b944;border-radius:22px;padding:clamp(14px,3vw,26px);box-shadow:0 20px 80px #0008}.panel.active{display:block}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.panel h2{margin:0;font-size:clamp(24px,4vw,34px)}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.controls label{font-size:13px;color:var(--muted)}select,input[type=range]{accent-color:var(--cyan)}select{background:#111b30;color:white;border:1px solid #50658d;border-radius:10px;padding:10px}
+.tablewrap{width:100%;overflow:hidden;border-radius:20px;background:#080c17;border:8px solid #65432e;box-shadow:inset 0 0 0 5px #b17b4c,0 12px 40px #0009}
+#pool{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:#075b42}
+.below{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:16px}.box{background:#111a2d;border:1px solid #45577b66;border-radius:15px;padding:15px}.box strong{display:block;margin-bottom:9px}.powerline{display:flex;align-items:center;gap:12px}.powerline input{width:100%}.meter{height:10px;background:#26334d;border-radius:20px;overflow:hidden;margin-top:10px}.meter>div{height:100%;width:35%;background:linear-gradient(90deg,#42e8ff,#9b70ff);box-shadow:0 0 15px #42e8ff}.status{color:var(--cyan);font-size:13px;margin-top:8px}.hint{color:var(--muted);font-size:12px;line-height:1.5}.score{font-size:24px;font-weight:900}.score small{font-size:12px;color:var(--muted);font-weight:500}
+.domino-area{display:flex;flex-wrap:wrap;gap:9px;min-height:76px;align-items:center;padding:14px;background:#101b2d;border-radius:14px;margin:12px 0}.tile{display:flex;background:#f5f2e9;color:#111;border-radius:7px;padding:7px 5px;gap:5px;box-shadow:0 3px 0 #aaa;font-weight:900;min-width:49px;justify-content:center}.tile span{min-width:13px;text-align:center}.domino-hand .tile{cursor:pointer}.domino-hand .tile:hover{transform:translateY(-5px)}.hidden{display:none!important}
+footer{text-align:center;color:#7483a4;font-size:12px;padding:20px}
+#welcome{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;background:radial-gradient(circle at center,#17254a,#070914 65%);transition:opacity .8s,visibility .8s}#welcome:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#42e8ff08 4px 5px);animation:scan 5s linear infinite}@keyframes scan{to{background-position:0 100px}}.welcomeinner{position:relative;max-width:800px;animation:intro 1.2s both}@keyframes intro{from{opacity:0;transform:scale(.75) translateY(35px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}.welcomeinner .logo{font-size:13px;letter-spacing:7px;color:var(--cyan)}.welcomeinner h1{font-size:clamp(35px,8vw,78px);line-height:1;margin:18px 0;text-shadow:0 0 35px #42e8ff66}.welcomeinner h1 span{color:var(--cyan)}.welcomeinner p{color:#b6c3df;margin-bottom:28px}.gone{opacity:0!important;visibility:hidden!important}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column;gap:12px}.below{grid-template-columns:1fr}.panelhead{align-items:flex-start}.tablewrap{border-width:5px}}
+</style>
+</head>
+<body>
+<div id="welcome"><div class="welcomeinner"><div class="logo">ARCADE DIGITAL EXPERIENCE</div><h1>BIENVENIDO A<br><span>ERICK & YALI</span></h1><p>Tu zona de juegos comienza aquí.</p><button class="primary" id="enter">▶ ENTRAR A JUGAR</button></div></div>
+<header><div class="brand">ERICK <span>&</span> YALI <span>GAMING</span></div><nav><button class="navbtn" onclick="showHome()">INICIO</button><button class="navbtn" onclick="openGame('pool')">BILLAR</button><button class="navbtn" onclick="openGame('domino')">DOMINÓ</button></nav></header>
+<main>
+<section id="home">
+<div class="hero"><div class="eyebrow">★ PLAYER ONE • PLAYER TWO ★</div><h1>ELIGE TU <span>JUEGO</span></h1><p>Entra, elige tu desafío y disfruta. Una sala arcade con estilo futurista, preparada para jugar desde el móvil o la computadora.</p></div>
+<div class="grid">
+<div class="gamecard" onclick="openGame('pool')"><div class="gameicon">🎱</div><h3>Billar</h3><p>Apunta con el dedo, regula la potencia y controla cada golpe en una mesa con física de bolas y rebotes.</p><div class="tag">JUGAR AHORA →</div></div>
+<div class="gamecard" onclick="openGame('domino')"><div class="gameicon">🁢</div><h3>Dominó</h3><p>Arma tus fichas y juega contra bots. Elige partidas de 2, 3 o 4 participantes.</p><div class="tag">JUGAR AHORA →</div></div>
+<div class="gamecard" onclick="soon('Parchís')"><div class="gameicon">🎲</div><h3>Parchís</h3><p>Una sala preparada para futuras partidas con dados y fichas de colores.</p><div class="tag">PRÓXIMAMENTE</div></div>
+<div class="gamecard" onclick="soon('Ajedrez')"><div class="gameicon">♟️</div><h3>Ajedrez</h3><p>Desafíos de estrategia para poner a prueba tus movimientos.</p><div class="tag">PRÓXIMAMENTE</div></div>
+<div class="gamecard" onclick="soon('Cartas')"><div class="gameicon">🃏</div><h3>Cartas</h3><p>Una sección para distintos juegos clásicos de cartas.</p><div class="tag">PRÓXIMAMENTE</div></div>
+<div class="gamecard" onclick="soon('Minijuegos')"><div class="gameicon">🎯</div><h3>Minijuegos</h3><p>Retos rápidos para pasar un buen rato.</p><div class="tag">PRÓXIMAMENTE</div></div>
+</div></section>
+
+<section id="pool" class="panel">
+<div class="panelhead"><div><h2>🎱 BILLAR PRO</h2><div class="sub">Vista superior · control táctil · colisiones y rodabilidad</div></div><button onclick="showHome()">← VOLVER</button></div>
+<div class="controls"><label>Modo</label><select id="poolmode"><option value="easy">Fácil · práctica</option><option value="hard">Difícil · precisión</option><option value="two">2 jugadores</option></select><button onclick="rack()">Nueva partida</button><button id="soundBtn" onclick="toggleSound()">🔊 Sonido: sí</button></div>
+<div class="tablewrap"><canvas id="pool" width="1000" height="560"></canvas></div>
+<div class="below">
+<div class="box"><strong>🎯 Potencia del tiro</strong><div class="powerline"><span>Suave</span><input id="power" type="range" min="5" max="100" value="38"><span>Fuerte</span></div><div class="meter"><div id="meterfill"></div></div><div class="status" id="powertext">Potencia: 38%</div><p class="hint">Arrastra sobre la mesa para orientar la línea de tiro. Ajusta la potencia y pulsa «Golpear». En móvil también puedes arrastrar con el dedo.</p><button class="primary" id="shoot">GOLPEAR</button></div>
+<div class="box"><strong>Marcador</strong><div class="score"><span id="p1score">0</span> <small>Jugador 1</small>　—　<span id="p2score">0</span> <small>Jugador 2</small></div><div class="status" id="poolstatus">Turno: Jugador 1 · apunta hacia atrás desde la bola blanca.</div><p class="hint">La bola blanca es la bola de tiro. Evita que caiga en una tronera. En modo fácil la mesa reduce un poco la dificultad; en difícil exige más precisión.</p></div>
+</div></section>
+
+<section id="domino" class="panel">
+<div class="panelhead"><div><h2>🁢 DOMINÓ</h2><div class="sub">Partida local contra bots</div></div><button onclick="showHome()">← VOLVER</button></div>
+<div class="controls"><label>Jugadores</label><select id="dplayers"><option value="2">2 jugadores</option><option value="3">3 jugadores</option><option value="4" selected>4 jugadores</option></select><button class="primary" onclick="newDomino()">Nueva partida</button></div>
+<div class="box"><strong>Mesa de juego</strong><div id="dominoBoard" class="domino-area">Pulsa «Nueva partida» para repartir las fichas.</div><div id="dominoInfo" class="status">Tu turno aparecerá aquí.</div></div>
+<div class="box" style="margin-top:14px"><strong>Tu mano — toca una ficha para jugarla</strong><div id="dominoHand" class="domino-area domino-hand"></div><p class="hint">Versión inicial: juegas contra bots locales. Las fichas se colocan automáticamente en un extremo compatible.</p></div>
+</section>
+</main><footer>ERICK & YALI GAMING · HECHO PARA DIVERTIRSE</footer>
+<script>
+// Navegación
+const home=document.getElementById('home');
+function showHome(){home.style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'})}
+function openGame(id){home.style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='pool')draw()}
+function soon(name){alert(name+' estará disponible en una próxima actualización.');}
+document.getElementById('enter').onclick=()=>document.getElementById('welcome').classList.add('gone');
+
+// BILLAR: simulación 2D con rozamiento, rebote, colisiones y troneras.
+const canvas=document.getElementById('pool'),ctx=canvas.getContext('2d');
+const W=1000,H=560,balls=[],pockets=[[32,32],[500,25],[968,32],[32,528],[500,535],[968,528]],R=13;
+let aim={x:0,y:0},aiming=false,moving=false,turn=1,scores=[0,0],sound=true,audioCtx=null;
+const power=document.getElementById('power');
+power.oninput=()=>{document.getElementById('meterfill').style.width=power.value+'%';document.getElementById('powertext').textContent='Potencia: '+power.value+'%';};
+function rack(){balls.length=0;balls.push({x:270,y:280,vx:0,vy:0,n:0,white:true});let n=1;for(let row=0;row<5;row++)for(let col=0;col<=row;col++){balls.push({x:690+row*23,y:280+(col-row/2)*27,vx:0,vy:0,n:n++});}turn=1;scores=[0,0];updateScore();document.getElementById('poolstatus').textContent='Turno: Jugador 1 · apunta hacia atrás desde la bola blanca.';draw();}
+function updateScore(){document.getElementById('p1score').textContent=scores[0];document.getElementById('p2score').textContent=scores[1];}
+function cue(){return balls.find(b=>b.white)}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#08734f');g.addColorStop(.5,'#086344');g.addColorStop(1,'#064a37');ctx.fillStyle=g;ctx.fillRect(18,18,W-36,H-36);
+ ctx.strokeStyle='#b78a59';ctx.lineWidth=3;ctx.strokeRect(43,43,W-86,H-86);
+ // marcas discretas
+ ctx.fillStyle='#c7a16d';for(let x=120;x<900;x+=95){ctx.beginPath();ctx.arc(x,18,3,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(x,542,3,0,Math.PI*2);ctx.fill();}
+ pockets.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fillStyle='#03060a';ctx.fill();ctx.strokeStyle='#92704a';ctx.lineWidth=3;ctx.stroke();});
+ balls.forEach(b=>{if(b.pocketed)return;ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=7;ctx.shadowOffsetY=4;ctx.beginPath();ctx.arc(b.x,b.y,R,0,Math.PI*2);let grad=ctx.createRadialGradient(b.x-5,b.y-6,2,b.x,b.y,R);if(b.white){grad.addColorStop(0,'#fff');grad.addColorStop(1,'#b9c5d0')}else{let colors=['#f4d23e','#248bd5','#d93636','#7c4acb','#e78b2e','#1d2029'];let c=colors[(b.n-1)%colors.length];grad.addColorStop(0,'#fff');grad.addColorStop(.32,c);grad.addColorStop(1,'#171b27');}ctx.fillStyle=grad;ctx.fill();ctx.restore();if(!b.white){ctx.beginPath();ctx.arc(b.x,b.y,5,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.fillStyle='#18202a';ctx.font='7px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.n,b.x,b.y);}});
+ const c=cue();if(c&&!moving){let dx=aim.x-c.x,dy=aim.y-c.y,len=Math.hypot(dx,dy)||1;let ux=dx/len,uy=dy/len;ctx.save();ctx.setLineDash([9,8]);ctx.strokeStyle='#e5faffcc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(c.x-ux*180,c.y-uy*180);ctx.stroke();ctx.restore();ctx.strokeStyle='#d9b17d';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(c.x-ux*34,c.y-uy*34);ctx.lineTo(c.x-ux*100,c.y-uy*100);ctx.stroke();}
+ if(moving){requestAnimationFrame(draw);}
+}
+function allStopped(){return balls.every(b=>b.pocketed||Math.hypot(b.vx,b.vy)<.05)}
+function step(){
+ const mode=document.getElementById('poolmode').value,friction=mode==='easy'?.986:.978,wall=mode==='easy'?.88:.91;
+ for(const b of balls){if(b.pocketed)continue;b.x+=b.vx;b.y+=b.vy;b.vx*=friction;b.vy*=friction;if(Math.hypot(b.vx,b.vy)<.045)b.vx=b.vy=0;
+ if(b.x<56+R){b.x=56+R;b.vx=Math.abs(b.vx)*wall}if(b.x>W-56-R){b.x=W-56-R;b.vx=-Math.abs(b.vx)*wall}if(b.y<56+R){b.y=56+R;b.vy=Math.abs(b.vy)*wall}if(b.y>H-56-R){b.y=H-56-R;b.vy=-Math.abs(b.vy)*wall}
+ for(const [px,py] of pockets){if(Math.hypot(b.x-px,b.y-py)<21){b.pocketed=true;b.vx=b.vy=0;if(b.white){setTimeout(()=>{b.pocketed=false;b.x=270;b.y=280;},400)}else scores[turn-1]++;updateScore();break;}}
+ }
+ for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){let a=balls[i],b=balls[j];if(a.pocketed||b.pocketed)continue;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>0&&d<2*R){let nx=dx/d,ny=dy/d,over=2*R-d;a.x-=nx*over/2;a.y-=ny*over/2;b.x+=nx*over/2;b.y+=ny*over/2;let rel=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(rel>0){let impulse=rel*.96;a.vx-=impulse*nx;a.vy-=impulse*ny;b.vx+=impulse*nx;b.vy+=impulse*ny;}}}
+ if(!allStopped())requestAnimationFrame(step);else{moving=false;turn=turn===1?2:1;document.getElementById('poolstatus').textContent='Turno: Jugador '+turn+' · apunta y elige la potencia.';draw();}
+}
+function shoot(){if(moving)return;const c=cue();if(!c)return;let dx=c.x-aim.x,dy=c.y-aim.y,d=Math.hypot(dx,dy);if(d<4){dx=1;dy=0;d=1;}let p=Number(power.value)/100,force=(2.5+p*11.5)*(document.getElementById('poolmode').value==='hard'?1:1.08);c.vx=dx/d*force;c.vy=dy/d*force;moving=true;playHit();requestAnimationFrame(step);}
+document.getElementById('shoot').onclick=shoot;
+function pos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+canvas.addEventListener('pointerdown',e=>{if(moving)return;aim=pos(e);aiming=true;canvas.setPointerCapture(e.pointerId);draw()});
+canvas.addEventListener('pointermove',e=>{if(!aiming||moving)return;aim=pos(e);draw()});
+canvas.addEventListener('pointerup',()=>aiming=false);
+function playHit(){if(!sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=105;g.gain.value=.07;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.07)}catch(e){}}
+function toggleSound(){sound=!sound;document.getElementById('soundBtn').textContent='🔊 Sonido: '+(sound?'sí':'no')}
+rack();
+
+// DOMINÓ básico contra bots locales: conjunto doble-seis.
+let hand=[],board=[],players=[],current=0,ends=[];
+function newDomino(){let deck=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)deck.push([a,b]);deck.sort(()=>Math.random()-.5);let count=Number(document.getElementById('dplayers').value);players=Array.from({length:count},()=>deck.splice(0,7));hand=players[0];board=[];ends=[];current=0;renderDomino();document.getElementById('dominoInfo').textContent='Partida nueva. Empiezas tú.';}
+function tileEl(t,click){let d=document.createElement('div');d.className='tile';d.innerHTML='<span>'+t[0]+'</span><span>│</span><span>'+t[1]+'</span>';if(click)d.onclick=click;return d;}
+function renderDomino(){let b=document.getElementById('dominoBoard'),h=document.getElementById('dominoHand');b.innerHTML='';board.forEach(t=>b.appendChild(tileEl(t)));h.innerHTML='';hand.forEach((t,i)=>h.appendChild(tileEl(t,()=>playTile(i))));}
+function playTile(i){if(current!==0)return;let t=hand[i];if(!board.length){board.push(t);ends=[t[0],t[1]];}else if(t[0]===ends[1]){board.push(t);ends[1]=t[1]}else if(t[1]===ends[1]){board.push([t[1],t[0]]);ends[1]=t[0]}else if(t[1]===ends[0]){board.unshift(t);ends[0]=t[0]}else if(t[0]===ends[0]){board.unshift([t[1],t[0]]);ends[0]=t[1]}else{document.getElementById('dominoInfo').textContent='Esa ficha no encaja en los extremos.';return;}hand.splice(i,1);current=1;renderDomino();if(!hand.length){document.getElementById('dominoInfo').textContent='¡Ganaste la ronda!';return;}setTimeout(botTurn,600);}
+function botTurn(){let bot=players[1],played=false;for(let i=0;i<bot.length;i++){let t=bot[i];if(!board.length||t[0]===ends[1]||t[1]===ends[1]){if(board.length){if(t[1]===ends[1])t=[t[1],t[0]];ends[1]=t[1]}else ends=[t[0],t[1]];board.push(t);bot.splice(i,1);played=true;break;}if(t[0]===ends[0]||t[1]===ends[0]){if(t[0]===ends[0])t=[t[1],t[0]];ends[0]=t[0];board.unshift(t);bot.splice(i,1);played=true;break;}}
+ if(!played){document.getElementById('dominoInfo').textContent='El bot pasa. Tu turno.';}else document.getElementById('dominoInfo').textContent='El bot jugó. Tu turno.';current=0;renderDomino();if(!bot.length)document.getElementById('dominoInfo').textContent='El bot ganó esta ronda.';}
+</script>
+</body></html>
